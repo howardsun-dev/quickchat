@@ -5,10 +5,28 @@ import type { Request, Response, NextFunction } from 'express';
 export const arcjetProtection = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
+    // 🔍 DEBUG 1: what headers actually reach Express
+    console.log('[arcjet debug] headers:', {
+      xff: req.headers['x-forwarded-for'],
+      cf: req.headers['cf-connecting-ip'],
+      ua: req.headers['user-agent'],
+      remote: req.socket.remoteAddress,
+    });
     const decision = await aj.protect(req as any);
+    // 🔍 DEBUG 2: what Arcjet decided and the IP info it used
+    console.log('[arcjet debug] decision:', {
+      conclusion: decision.conclusion,
+      reason: decision.reason,
+      ip: decision.ip,
+      isHosting: decision.ip.isHosting(),
+      isVpn: decision.ip.isVpn(),
+      isProxy: decision.ip.isProxy(),
+    });
+
+    // const decision = await aj.protect(req as any);
 
     if (decision.isDenied()) {
       if (decision.reason.isRateLimit()) {
