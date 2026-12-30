@@ -5,7 +5,7 @@ import type { Request, Response, NextFunction } from 'express';
 export const arcjetProtection = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const decision = await aj.protect(req as any);
