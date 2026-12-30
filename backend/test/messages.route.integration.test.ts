@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const protectRoute = vi.fn((_req, _res, next) => next());
 const arcjetProtection = vi.fn((_req, _res, next) => next());
-const getAlLContacts = vi.fn((_req, res) => res.status(200).json({ route: 'contacts' }));
+const getAllContacts = vi.fn((_req, res) => res.status(200).json({ route: 'contacts' }));
 const getChatPartners = vi.fn((_req, res) => res.status(200).json({ route: 'chats' }));
 const getMessagesByUserId = vi.fn((_req, res) => res.status(200).json({ route: 'messages' }));
 const sentMessage = vi.fn((_req, res) => res.status(201).json({ route: 'send' }));
@@ -10,7 +10,7 @@ const sentMessage = vi.fn((_req, res) => res.status(201).json({ route: 'send' })
 vi.mock('../src/middleware/auth.middleware.ts', () => ({ protectRoute }));
 vi.mock('../src/middleware/arcjet.middleware.ts', () => ({ arcjetProtection }));
 vi.mock('../src/controllers/message.controller.ts', () => ({
-  getAlLContacts,
+  getAllContacts,
   getChatPartners,
   getMessagesByUserId,
   sentMessage,
@@ -34,7 +34,7 @@ describe('messages routes integration', () => {
     expect(res.body).toEqual({ route: 'contacts' });
     expect(arcjetProtection).toHaveBeenCalledOnce();
     expect(protectRoute).toHaveBeenCalledOnce();
-    expect(getAlLContacts).toHaveBeenCalledOnce();
+    expect(getAllContacts).toHaveBeenCalledOnce();
   });
 
   it('routes message sends to the send controller', async () => {
